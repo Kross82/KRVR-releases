@@ -49,6 +49,7 @@
   .toc a:hover { border-color: rgba(79,221,245,0.45); text-decoration: none; }
   .toc b { font: 600 15px var(--head); }
   .toc span { font-size: 12.5px; color: var(--muted); }
+  .toc b .tag { font-size: 10.5px; color: var(--good); }
 
   /* parts */
   .part { display: flex; flex-direction: column; gap: 30px; scroll-margin-top: 20px; }
@@ -280,14 +281,15 @@ body { padding-top: 96px !important; }
 
 <div class="wrap">
   <header>
-    <div class="kicker">KRVR 2.0.6</div>
+    <div class="kicker">Setup guide</div>
     <h1>The KRVR guide</h1>
     <p class="lead">Everything in KRVR, on the PC and in the Vision Pro, in one place. New to KRVR? Start with Connect. Everything else you can dip into when you need it.</p>
     <div class="toc" role="navigation" aria-label="Contents">
       <a href="#start"><b>Before you start</b><span>What you need, installing</span></a>
       <a href="#connect"><b>Connect</b><span>First time set up, about a minute</span></a>
       <a href="#pc"><b>The PC window</b><span>Start, resolution, audio, games</span></a>
-      <a href="#pill"><b>The pill</b><span>The bar you use in the headset, Stream Deck</span></a>
+      <a href="#pill"><b>The pill</b><span>The bar you use in the headset</span></a>
+      <a href="#deck"><b>Stream Deck <span class="tag live">New</span></b><span>Your Elgato deck in the headset</span></a>
       <a href="#games"><b>Games</b><span>Starting games, OpenXR and SteamVR</span></a>
       <a href="#quality"><b>Picture quality</b><span>Bitrate, foveation, crop</span></a>
       <a href="#performance"><b>Smoothness</b><span>Motion Smoothing, frame delivery</span></a>
@@ -568,22 +570,9 @@ body { padding-top: 96px !important; }
       <p>The desktop icon shows your PC screen in the headset. Point with your hand, pinch to click, pinch and drag to move the cursor. The bar under the panel moves it.</p>
     </div>
 
-    <div class="item" id="deck">
-      <h3>Stream Deck in the headset</h3>
-      <p>Your Elgato Stream Deck keys as a panel in the headset, with whatever actions and plugins you have set up. It uses Elgato's own Stream Deck app and its Virtual Stream Deck on a Windows PC. KRVR shows that deck in the headset and presses its keys for you. Nothing needs installing in KRVR.</p>
-      <dl class="defs">
-        <div class="def"><dt>1. Get Elgato's app</dt><dd>Install the Stream Deck app on the PC from <a href="https://www.elgato.com/us/en/s/downloads" target="_blank" rel="noopener">Elgato's downloads page</a>. Version 7.0 or newer.</dd></div>
-        <div class="def"><dt>2. Unlock Virtual Stream Deck</dt><dd>Elgato unlocks it when the app has seen one of their devices: any Stream Deck, or the <a href="https://apps.apple.com/app/elgato-stream-deck-mobile/id1440014184" target="_blank" rel="noopener">Stream Deck Mobile</a> app with its Pro plan, which also runs on the Vision Pro. The device has to be seen once every 30 days. Elgato's own page lists <a href="https://www.elgato.com/us/en/s/virtual-stream-deck" target="_blank" rel="noopener">what unlocks it</a>.</dd></div>
-        <div class="def"><dt>3. Add a virtual deck</dt><dd>In the Stream Deck app, open the device list at the top left and choose <b>Add Virtual Device</b>. Elgato's steps are <a href="https://help.elgato.com/hc/en-us/articles/35492041288337-Elgato-Stream-Deck-How-to-Add-and-Remove-a-Virtual-Device-Virtual-Stream-Deck" target="_blank" rel="noopener">here</a>. Set how many keys it has and its colour in its settings there. Leave it showing: KRVR hides it from your PC screen by itself while KRVR is open.</dd></div>
-        <div class="def"><dt>Keep it always shown</dt><dd>In the Stream Deck app, keep the virtual deck <b>always shown</b>. Do not hide it there, with Elgato's switch or with a show and hide hotkey set in Elgato's app: a deck Elgato has hidden cannot be shown in the headset. Hide and show it in the headset instead, with the deck icon on the pill, a hand tap or the Deck button below.</dd></div>
-        <div class="def"><dt>4. Put actions on the keys</dt><dd>Drag actions onto the keys as on any Stream Deck. Plugins for your games and apps are on the <a href="https://marketplace.elgato.com/stream-deck/plugins" target="_blank" rel="noopener">Elgato Marketplace</a>.</dd></div>
-        <div class="def"><dt>5. Open it in the headset</dt><dd>Connect as usual. The deck appears in front of you the first time. Pinch the <b>deck icon</b> on the pill to hide and show it; if the icon is not on your pill, pin it in Settings, Pill bar.</dd></div>
-        <div class="def"><dt>Pressing</dt><dd>Look at a key and pinch. Pages and folders on the deck work the same way.</dd></div>
-        <div class="def"><dt>Moving and sizing</dt><dd>Pinch the bar under the deck to move it, and turn your hand to tilt it. Pinch the corner to make it bigger or smaller. It stays where you leave it, in every session.</dd></div>
-        <div class="def" id="deck-button"><dt>Show and hide from a button</dt><dd>In Settings, Gestures you can give show and hide to a hand tap, or at the bottom of that page to a <b>Deck button</b>: pinch <b>Set</b>, then press a button on your wheel, stick or button box, a keyboard key, or a mouse's middle or side button. The game sees that button too, so pick one it does not use.</dd></div>
-      </dl>
-      <p class="note">Logitech mice: only back, forward and middle click reach Windows as buttons. To use another button, set it in Logi Options+ to Forward, Back, Middle button or a keyboard shortcut first.</p>
-      <p class="note">A pinch is a tap: holding a key down and dials are not supported. Windows PCs only.</p>
+    <div class="item">
+      <h3>Stream Deck</h3>
+      <p>The deck icon on the pill shows your Elgato Stream Deck in the headset. Setting it up has <a href="#deck">its own part</a>, next.</p>
     </div>
 
     <div class="item">
@@ -599,10 +588,42 @@ body { padding-top: 96px !important; }
     </div>
   </section>
 
+  <!-- ===================== STREAM DECK ===================== -->
+  <section class="part" id="deck">
+    <div class="part-head">
+      <div class="kicker">Part 4 · New</div>
+      <h2>Stream Deck in the headset</h2>
+      <p>Your Elgato Stream Deck keys as a panel in the headset, with whatever actions and plugins you have set up. It uses Elgato's own Stream Deck app and its Virtual Stream Deck on a Windows PC. KRVR shows that deck in the headset and presses its keys for you. Nothing needs installing in KRVR.</p>
+    </div>
+
+    <div class="item">
+      <h3>Setting it up</h3>
+      <dl class="defs">
+        <div class="def"><dt>1. Get Elgato's app</dt><dd>Install the Stream Deck app on the PC from <a href="https://www.elgato.com/us/en/s/downloads" target="_blank" rel="noopener">Elgato's downloads page</a>. Version 7.0 or newer.</dd></div>
+        <div class="def"><dt>2. Unlock Virtual Stream Deck</dt><dd>Elgato unlocks it when the app has seen one of their devices: any Stream Deck, or the <a href="https://apps.apple.com/app/elgato-stream-deck-mobile/id1440014184" target="_blank" rel="noopener">Stream Deck Mobile</a> app with its Pro plan, which also runs on the Vision Pro. The device has to be seen once every 30 days. Elgato's own page lists <a href="https://www.elgato.com/us/en/s/virtual-stream-deck" target="_blank" rel="noopener">what unlocks it</a>.</dd></div>
+        <div class="def"><dt>3. Add a virtual deck</dt><dd>In the Stream Deck app, open the device list at the top left and choose <b>Add Virtual Device</b>. Elgato's steps are <a href="https://help.elgato.com/hc/en-us/articles/35492041288337-Elgato-Stream-Deck-How-to-Add-and-Remove-a-Virtual-Device-Virtual-Stream-Deck" target="_blank" rel="noopener">here</a>. Set how many keys it has and its colour in its settings there. Leave it showing: KRVR hides it from your PC screen by itself while KRVR is open.</dd></div>
+        <div class="def"><dt>Keep it always shown</dt><dd>In the Stream Deck app, keep the virtual deck <b>always shown</b>. Do not hide it there, with Elgato's switch or with a show and hide hotkey set in Elgato's app: a deck Elgato has hidden cannot be shown in the headset. Hide and show it in the headset instead, with the deck icon on the pill, a hand tap or the Deck button below.</dd></div>
+        <div class="def"><dt>4. Put actions on the keys</dt><dd>Drag actions onto the keys as on any Stream Deck. Plugins for your games and apps are on the <a href="https://marketplace.elgato.com/stream-deck/plugins" target="_blank" rel="noopener">Elgato Marketplace</a>.</dd></div>
+        <div class="def"><dt>5. Open it in the headset</dt><dd>Connect as usual. The deck appears in front of you the first time. Pinch the <b>deck icon</b> on the pill to hide and show it; if the icon is not on your pill, pin it in Settings, Pill bar.</dd></div>
+      </dl>
+    </div>
+
+    <div class="item">
+      <h3>Using it</h3>
+      <dl class="defs">
+        <div class="def"><dt>Pressing</dt><dd>Look at a key and pinch. Pages and folders on the deck work the same way.</dd></div>
+        <div class="def"><dt>Moving and sizing</dt><dd>Pinch the bar under the deck to move it, and turn your hand to tilt it. Pinch the corner to make it bigger or smaller. It stays where you leave it, in every session.</dd></div>
+        <div class="def" id="deck-button"><dt>Show and hide from a button</dt><dd>In Settings, Gestures you can give show and hide to a hand tap, or at the bottom of that page to a <b>Deck button</b>: pinch <b>Set</b>, then press a button on your wheel, stick or button box, a keyboard key, or a mouse's middle or side button. The game sees that button too, so pick one it does not use.</dd></div>
+      </dl>
+      <p class="note">Logitech mice: only back, forward and middle click reach Windows as buttons. To use another button, set it in Logi Options+ to Forward, Back, Middle button or a keyboard shortcut first.</p>
+      <p class="note">A pinch is a tap: holding a key down and dials are not supported. Windows PCs only.</p>
+    </div>
+  </section>
+
   <!-- ===================== GAMES ===================== -->
   <section class="part" id="games">
     <div class="part-head">
-      <div class="kicker">Part 4</div>
+      <div class="kicker">Part 5</div>
       <h2>Games</h2>
       <p>Your PC's games, as covers in the headset.</p>
     </div>
@@ -636,7 +657,7 @@ body { padding-top: 96px !important; }
   <!-- ===================== QUALITY ===================== -->
   <section class="part" id="quality">
     <div class="part-head">
-      <div class="kicker">Part 5 · Settings &gt; Quality</div>
+      <div class="kicker">Part 6 · Settings &gt; Quality</div>
       <h2>Picture quality</h2>
       <p>KRVR sends your eyes full detail where you look and less towards the edges, following your gaze. That's how a sharp picture fits over Wi-Fi.</p>
     </div>
@@ -694,7 +715,7 @@ body { padding-top: 96px !important; }
   <!-- ===================== PERFORMANCE ===================== -->
   <section class="part" id="performance">
     <div class="part-head">
-      <div class="kicker">Part 6 · Settings &gt; Performance</div>
+      <div class="kicker">Part 7 · Settings &gt; Performance</div>
       <h2>Smoothness</h2>
     </div>
     <div class="item">
@@ -712,7 +733,7 @@ body { padding-top: 96px !important; }
   <!-- ===================== CONTROLLERS ===================== -->
   <section class="part" id="controllers">
     <div class="part-head">
-      <div class="kicker">Part 7 · Settings &gt; Controllers</div>
+      <div class="kicker">Part 8 · Settings &gt; Controllers</div>
       <h2>Controllers and hands</h2>
     </div>
     <div class="item">
@@ -728,7 +749,7 @@ body { padding-top: 96px !important; }
   <!-- ===================== SPACE ===================== -->
   <section class="part" id="space">
     <div class="part-head">
-      <div class="kicker">Part 8 · Settings &gt; Passthrough</div>
+      <div class="kicker">Part 9 · Settings &gt; Passthrough</div>
       <h2>Your real room</h2>
       <p>See parts of your real room inside the game. Turning any of these on lets your room show through.</p>
     </div>
@@ -776,7 +797,7 @@ body { padding-top: 96px !important; }
   <!-- ===================== HELP ===================== -->
   <section class="part" id="help">
     <div class="part-head">
-      <div class="kicker">Part 9</div>
+      <div class="kicker">Part 10</div>
       <h2>When something's wrong</h2>
     </div>
     <div class="fixes">

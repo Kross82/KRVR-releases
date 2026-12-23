@@ -423,6 +423,14 @@
         .feature-group { font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); margin: 48px 0 16px; }
         .feature-group:first-of-type { margin-top: 0; }
         .features-grid { grid-template-columns: repeat(3, 1fr); }
+        .feature-new { display: flex; align-items: center; gap: 24px; padding: 28px 32px; margin-bottom: 48px; color: var(--text-primary); text-decoration: none; border-color: rgba(108, 180, 255, 0.4); }
+        .feature-new:hover { border-color: var(--accent); }
+        .feature-new .feature-icon { margin-bottom: 0; flex: none; }
+        .feature-new h3 { font-size: 18px; font-weight: 600; margin-bottom: 6px; }
+        .feature-new p { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+        .new-mark { font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 8px; margin-left: 6px; vertical-align: 2px; background: rgba(108, 180, 255, 0.15); color: var(--accent); }
+        .feature-new-go { margin-left: auto; white-space: nowrap; font-size: 14px; font-weight: 600; color: var(--accent); }
+        @media (max-width: 700px) { .feature-new { flex-direction: column; align-items: flex-start; gap: 16px; } .feature-new-go { margin-left: 0; } }
         .feature-icon { color: var(--accent); width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; background: rgba(108, 180, 255, 0.08); border: 1px solid rgba(108, 180, 255, 0.15); margin-bottom: 18px; font-size: 0; }
         .hero h1 { text-wrap: balance; }
         .features, .games, .requirements { padding: 48px 0; }
@@ -522,6 +530,15 @@
 <section class="features" id="features">
     <div class="container">
         <h2>Features</h2>
+
+        <a href="setup.html#deck" class="glass feature-new">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M6.5 9h2M11 9h2M15.5 9h2M6.5 15h2M11 15h2M15.5 15h2"/></svg></div>
+            <div>
+                <h3>Stream Deck in the headset <span class="new-mark">New</span></h3>
+                <p>Your Elgato Stream Deck keys as a panel in front of you. Look at a key and pinch to press it.</p>
+            </div>
+            <span class="feature-new-go">How to set it up</span>
+        </a>
 
         <h3 class="feature-group">Picture and smoothness</h3>
         <div class="features-grid">
